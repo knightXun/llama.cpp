@@ -3176,6 +3176,20 @@ common_params_context common_params_parser_init(common_params & params, llama_ex
         }
     ));
     add_opt(common_arg(
+        {"-rknn", "--rknn"}, "RKNN",
+        "rknn model path",
+        [](common_params & params, const std::string & value) {
+            params.rknn_model = value;
+        }
+    ).set_excludes({LLAMA_EXAMPLE_SERVER}));
+    add_opt(common_arg(
+        {"-img"}, "IMAGE",
+        "Image Path",
+        [](common_params & params, const std::string & value) {
+            // params.rknn_model = value;
+        }
+    ).set_excludes({LLAMA_EXAMPLE_SERVER}));
+    add_opt(common_arg(
         {"--log-file"}, "FNAME",
         "Log to file",
         [](common_params &, const std::string & value) {
